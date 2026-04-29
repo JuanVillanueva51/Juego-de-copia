@@ -9,7 +9,31 @@ public partial class LevelUpUI : CanvasLayer
 	public override void _Ready(){
 		AddToGroup("levelUpUI");
 		Visible = false;
+		
+		GetNode<Button>("VBoxContainer/Button").Pressed += () => SelectUpgrades(1);
+		GetNode<Button>("VBoxContainer/Button2").Pressed += () => SelectUpgrades(2);
+		GetNode<Button>("VBoxContainer/Button3").Pressed += () => SelectUpgrades(3);
 	}
+	
+	private void RefreshButtonLabels()
+{
+	var player = GetTree().GetFirstNodeInGroup("player");
+	if (player == null) return;
+
+	var stats = player.GetNodeOrNull<StatsForPlayer>("StatsForPlayerComponent");
+	if (stats == null) return;
+
+	int dmgPct = (int)((stats.dmgExtra - 1f) * 100f);
+	GetNode<Button>("VBoxContainer/Button").Text = $"⚔️ +20% Daño  (actual: +{dmgPct}%)";
+
+	int spdPct = (int)((stats.speedExtra - 1f) * 100f);
+	GetNode<Button>("VBoxContainer/Button2").Text = $"👟 +15% Velocidad  (actual: +{spdPct}%)";
+
+	int curHp = stats.GetCurrentHealth();
+	int maxHp = stats.GetMaxHealth();
+	GetNode<Button>("VBoxContainer/Button3").Text = $"❤️ +15 Vida  (actual: {curHp}/{maxHp})";
+}
+	
 	/*
 	Metodo para conocer si estamos entrando en las upgrades*/
 	public void Upgrades()

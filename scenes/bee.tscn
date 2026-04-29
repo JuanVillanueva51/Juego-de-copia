@@ -3,9 +3,7 @@
 [ext_resource type="Script" uid="uid://cqfdr5rpbau0a" path="res://FollowPlayerComponent.cs" id="1_oynbf"]
 [ext_resource type="Script" uid="uid://bffjuc8aketg3" path="res://scripts/Bee.cs" id="1_qf6nb"]
 [ext_resource type="PackedScene" uid="uid://boheqkaw6le4p" path="res://scenes/waterball.tscn" id="2_kro73"]
-[ext_resource type="Texture2D" uid="uid://dg8qa7xgwu4c" path="res://assets/sprites/Enemigos/4/D_Walk.png" id="2_oynbf"]
 [ext_resource type="Texture2D" uid="uid://bmgtcderk3f7d" path="res://assets/sprites/Enemigos/4/S_Walk.png" id="3_nkr4b"]
-[ext_resource type="Texture2D" uid="uid://c4ue01tai1fhk" path="res://assets/sprites/Enemigos/4/U_Walk.png" id="4_kro73"]
 [ext_resource type="Script" uid="uid://spn6pgpk1k1b" path="res://ContactDamageComponent.cs" id="5_nkr4b"]
 [ext_resource type="Script" uid="uid://dkoiy7hatxnku" path="res://ShooterComponent.cs" id="8_qe60h"]
 [ext_resource type="Script" uid="uid://bldve3b0vgg0c" path="res://DropComponent.cs" id="10_28ix7"]
@@ -13,30 +11,31 @@
 [ext_resource type="PackedScene" uid="uid://bh6h4rs3oho0l" path="res://scenes/Objetos/xporb.tscn" id="11_vq5cx"]
 [ext_resource type="PackedScene" uid="uid://ctil4834m3wfk" path="res://scenes/Objetos/goldcoin.tscn" id="12_gnnah"]
 [ext_resource type="PackedScene" uid="uid://1i5pxe1qh0j6" path="res://scenes/Objetos/healthpack.tscn" id="13_1p68p"]
+[ext_resource type="Script" uid="uid://bymsbql7twtbk" path="res://EnemyAnimatedAttackComponent.cs" id="13_28ix7"]
 [ext_resource type="Script" uid="uid://b63en525ptfsg" path="res://HealthComponent.cs" id="14_vq5cx"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qe60h"]
-atlas = ExtResource("2_oynbf")
+[sub_resource type="AtlasTexture" id="AtlasTexture_28ix7"]
+atlas = ExtResource("3_nkr4b")
 region = Rect2(0, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_yiyqc"]
-atlas = ExtResource("2_oynbf")
+[sub_resource type="AtlasTexture" id="AtlasTexture_yjwlj"]
+atlas = ExtResource("3_nkr4b")
 region = Rect2(48, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ykkpv"]
-atlas = ExtResource("2_oynbf")
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1rmj"]
+atlas = ExtResource("3_nkr4b")
 region = Rect2(96, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_011rt"]
-atlas = ExtResource("2_oynbf")
+[sub_resource type="AtlasTexture" id="AtlasTexture_eyeap"]
+atlas = ExtResource("3_nkr4b")
 region = Rect2(144, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ovfpg"]
-atlas = ExtResource("2_oynbf")
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tvrk"]
+atlas = ExtResource("3_nkr4b")
 region = Rect2(192, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_28ix7"]
-atlas = ExtResource("2_oynbf")
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8ksh"]
+atlas = ExtResource("3_nkr4b")
 region = Rect2(240, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vq5cx"]
@@ -63,54 +62,30 @@ region = Rect2(192, 0, 48, 48)
 atlas = ExtResource("3_nkr4b")
 region = Rect2(240, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_yjwlj"]
-atlas = ExtResource("4_kro73")
-region = Rect2(0, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d1rmj"]
-atlas = ExtResource("4_kro73")
-region = Rect2(48, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_eyeap"]
-atlas = ExtResource("4_kro73")
-region = Rect2(96, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3tvrk"]
-atlas = ExtResource("4_kro73")
-region = Rect2(144, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p8ksh"]
-atlas = ExtResource("4_kro73")
-region = Rect2(192, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wmk5l"]
-atlas = ExtResource("4_kro73")
-region = Rect2(240, 0, 48, 48)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_c3doc"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_qe60h")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yiyqc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ykkpv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_011rt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ovfpg")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_28ix7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yjwlj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1rmj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eyeap")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3tvrk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8ksh")
 }],
 "loop": true,
-"name": &"walk_DOWN",
-"speed": 10.0
+"name": &"attack",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -132,54 +107,60 @@ animations = [{
 "texture": SubResource("AtlasTexture_h0c8m")
 }],
 "loop": true,
-"name": &"walk_LEFT",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yjwlj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d1rmj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_eyeap")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3tvrk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_p8ksh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wmk5l")
-}],
-"loop": true,
-"name": &"walk_UP",
+"name": &"walk",
 "speed": 10.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fts5b"]
-radius = 5.0
+radius = 11.401754
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kro73"]
-radius = 14.035668
+radius = 9.0
+
+[sub_resource type="Animation" id="Animation_wmk5l"]
+resource_name = "attack"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EnemyAnimatedAttackComponent")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 1),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"ExecuteAttackAction"
+}, {
+"args": [],
+"method": &"FinishAttack"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c3doc"]
+_data = {
+&"attack": SubResource("Animation_wmk5l")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1p68p"]
+radius = 132.09467
 
 [node name="Bee" type="CharacterBody2D" unique_id=620315782]
-collision_mask = 16
+collision_layer = 129
+collision_mask = 144
 script = ExtResource("1_qf6nb")
-speed = 150.0
+speed = 40.0
+maxHealth = 25.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1373961466]
 sprite_frames = SubResource("SpriteFrames_c3doc")
-animation = &"walk_LEFT"
-autoplay = "walk_LEFT"
+animation = &"attack"
+autoplay = "walk"
+frame_progress = 0.14457318
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=451191956]
-position = Vector2(0, 3)
+position = Vector2(1, 3)
 shape = SubResource("CircleShape2D_fts5b")
-disabled = true
-one_way_collision = true
 
 [node name="FollowPlayerComponent" type="Node" parent="." unique_id=837591223]
 script = ExtResource("1_oynbf")
@@ -190,13 +171,13 @@ script = ExtResource("5_nkr4b")
 contactDamage = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ContactDamageArea" unique_id=332848688]
-position = Vector2(1, 4)
+position = Vector2(1, 3)
 shape = SubResource("CircleShape2D_kro73")
 
-[node name="ShooterComponent" type="Node" parent="." unique_id=1025407916]
+[node name="ShooterComponent" type="Node" parent="." unique_id=1025407916 node_paths=PackedStringArray("shootPoint")]
 script = ExtResource("8_qe60h")
 proyectilScene = ExtResource("2_kro73")
-shootCooldown = 5.0
+shootPoint = NodePath("../ShootPoint")
 
 [node name="KnockBackComponent" type="Node" parent="." unique_id=1176245366]
 script = ExtResource("10_ykkpv")
@@ -210,3 +191,24 @@ HEALTHPACKScene = ExtResource("13_1p68p")
 [node name="HealthComponent" type="Node" parent="." unique_id=2093087116]
 script = ExtResource("14_vq5cx")
 maxHealth = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1073832802]
+libraries/ = SubResource("AnimationLibrary_c3doc")
+
+[node name="EnemyAnimatedAttackComponent" type="Node" parent="." unique_id=1353751337 node_paths=PackedStringArray("animatedSprite", "animationPlayer", "attackRange", "shooterComponent")]
+script = ExtResource("13_28ix7")
+attackType = 2
+animatedSprite = NodePath("../AnimatedSprite2D")
+animationPlayer = NodePath("../AnimationPlayer")
+attackRange = NodePath("../AttackRange")
+shooterComponent = NodePath("../ShooterComponent")
+projectileSpread = 45.0
+
+[node name="AttackRange" type="Area2D" parent="." unique_id=485816855]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackRange" unique_id=1415766538]
+shape = SubResource("CircleShape2D_1p68p")
+
+[node name="ShootPoint" type="Marker2D" parent="." unique_id=1804598643]

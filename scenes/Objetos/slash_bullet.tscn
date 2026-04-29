@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bwis8dfos6ok1"]
+
+[ext_resource type="Texture2D" uid="uid://cx7iaqtycs8sd" path="res://assets/sprites/All_Fire_Bullet_Pixel_16x16_00.png" id="1_py4q6"]
+[ext_resource type="Script" uid="uid://sha53hnmpf7p" path="res://ProjectileMovementComponent.cs" id="2_foxme"]
+[ext_resource type="Script" uid="uid://bpq1ggejo4mhg" path="res://ProjectileDamageComponent.cs" id="3_wx2xg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uk40c"]
+atlas = ExtResource("1_py4q6")
+region = Rect2(576, 360, 48, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wyc6c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uk40c")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kxan4"]
+radius = 27.0
+height = 54.0
+
+[node name="Slash_bullet" type="CharacterBody2D" unique_id=905998673]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1092520113]
+sprite_frames = SubResource("SpriteFrames_wyc6c")
+
+[node name="ProjectileMovementComponent" type="Node" parent="." unique_id=1121978924]
+script = ExtResource("2_foxme")
+Speed = 150.0
+
+[node name="ProjectileDamageComponent" type="Area2D" parent="." unique_id=461819203]
+position = Vector2(-1, -2)
+collision_layer = 128
+collision_mask = 128
+script = ExtResource("3_wx2xg")
+dmg = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ProjectileDamageComponent" unique_id=516407822]
+position = Vector2(0, 5)
+shape = SubResource("CapsuleShape2D_kxan4")

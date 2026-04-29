@@ -33,6 +33,7 @@ public partial class WaveManager : Node
 	private int currentWave = 0;
 	private int espaciosDisponibles = 0;
 	private int enemigosVivos = 0;
+	public int EnemigosVivos => enemigosVivos;
 	public float descansoTimer = 0f;
 	private float spawnTimer = 0f;
 	public bool descansando = true;
@@ -41,6 +42,7 @@ public partial class WaveManager : Node
 	/*
 	Al iniciar la wave obtenemos el jugador y iniciamos el juego en modo de descanso*/
 	public override void _Ready(){
+		AddToGroup("wave_manager");
 		player = GetTree().GetFirstNodeInGroup("player") as Node2D;
 		if(player == null){
 			GD.Print("Wave manager no encontro al player");
@@ -119,14 +121,7 @@ public partial class WaveManager : Node
 		enemy.GlobalPosition =  getSpawnAroundPlayer();
 		GetTree().CurrentScene.AddChild(enemy);
 		espaciosDisponibles -= data.Difficulty;
-		enemigosVivos++;
-		/*
-		Cuando el enemigo sale del arbol, asumimos que el enemigo murio*/
-		enemy.TreeExited += () =>
-		{
-			enemigosVivos--;
-			GD.Print("Enemigo eliminado. Quedan: " + enemigosVivos);
-	};
+		RegisterEnemy(enemy);
 	}
 	/*
 	Obtenemos el angulo del jugador de un angulo entre 0 y Mathf.Tau
@@ -185,5 +180,24 @@ public partial class WaveManager : Node
 				return e;
 		}
 		return disponibles[0];
+	}
+	/*
+	Metodo nuevo
+	Se cambio la logica que antes estaba dentro de spawn enemy a este metodo
+	Ahora con eso podemos llamar al metodo dentro de otros scrips
+	para poder mandar enemigos.
+	Lo utilizamos para los summons*/
+	public void RegisterEnemy(Node2D enemy)
+	{
+	if (enemy == null)
+		return;
+
+	enemigosVivos++;
+
+	enemy.TreeExited += () =>
+	{
+		enemigosVivos--;
+		GD.Print("Enemigo eliminado. Quedan: " + enemigosVivos);
+	};
 	}
 }

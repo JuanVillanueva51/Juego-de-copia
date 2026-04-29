@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cwc4e2g4daty0"]
+
+[ext_resource type="PackedScene" uid="uid://bwis8dfos6ok1" path="res://scenes/Objetos/slash_bullet.tscn" id="1_jcv14"]
+[ext_resource type="Script" uid="uid://dbo7klliu07uj" path="res://WeaponData.cs" id="1_lipgt"]
+[ext_resource type="Texture2D" uid="uid://dkcucmnnxga48" path="res://assets/sprites/weapons_new2_sword_swing1.png" id="2_slluk"]
+
+[resource]
+script = ExtResource("1_lipgt")
+name = "Sword"
+ProjectileScene = ExtResource("1_jcv14")
+WeaponTexture = ExtResource("2_slluk")
+cooldown = 0.4
+dmg = 2
+projectileSpeed = 150.0
+projectileScale = 1.2
+lifeTime = 0.7
+pierce = true
+pierceCount = 999
+price = 40
+metadata/_custom_type_script = "uid://dbo7klliu07uj"

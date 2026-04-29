@@ -66,6 +66,30 @@ public partial class StatsForPlayer : Node
 		speedExtra += extra;
 		GD.Print($"Velocidad aumentada a {speedExtra}");
 	}
+	
+	public void addHealth(int amount)
+{
+	var healthComp = GetParent().GetNodeOrNull<HealthComponent>("HealthComponent");
+	if (healthComp != null)
+	{
+		healthComp.maxHealth += amount;
+		healthComp.currentHealth += amount;
+		GD.Print($"Vida aumentada a {healthComp.currentHealth}/{healthComp.maxHealth}");
+	}
+}
+
+public int GetCurrentHealth()
+{
+	var healthComp = GetParent().GetNodeOrNull<HealthComponent>("HealthComponent");
+	return healthComp != null ? healthComp.currentHealth : 0;
+}
+
+public int GetMaxHealth()
+{
+	var healthComp = GetParent().GetNodeOrNull<HealthComponent>("HealthComponent");
+	return healthComp != null ? healthComp.maxHealth : 0;
+}
+	
 	public bool spendGold(int amount)
 	{
 	if (gold < amount)
@@ -73,5 +97,4 @@ public partial class StatsForPlayer : Node
 	gold -= amount;
 	return true;
 	}
-	
 }

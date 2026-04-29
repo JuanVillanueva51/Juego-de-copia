@@ -6,5 +6,5 @@
 [resource]
 script = ExtResource("1_qh2s4")
 enemyScene = ExtResource("1_opk8i")
-peso = 1
+peso = 35
 metadata/_custom_type_script = "uid://50flnbowpjrn"

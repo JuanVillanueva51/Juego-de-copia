@@ -3,9 +3,6 @@ using System;
 
 public partial class Slime : EnemyBase
 {
-	/*
-	Clase de los enemigos, los iniciamos dentro del grupo y aplicamos las animaciones en 
-	base  asu velocidad dentro de los ejes*/
 	private AnimatedSprite2D sprite;
 	public override void _Ready()
 	{

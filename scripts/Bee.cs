@@ -3,44 +3,67 @@ using System;
 
 public partial class Bee : EnemyBase
 {
-	//Creamos el sprite
 	private AnimatedSprite2D sprite;
-	//Inicializamos el enemy dentro de un grupo y ejecutamos el codigo base de EnemyBase
+	private EnemyAnimatedAttackComponent attackComponent;
+		/*Este metodo sera igual en todos los enemigos por lo que se incluira el mismo mensaje
+	No es necesario cambiar nada del metodo*/
+	
+	/*
+	Lo que hacemos es obtener los valores dentro de enemyBase, que modificaremos
+	en el inspector de el nodo de ESTE ENEMIGO. y lo añadiremos al grupo de enemigos
+	Lo siguiente son comprobaciones para saber si esta dentro de una animacion de ataque
+	de tal manera de que la animacion de walk no se este sobreponiendo a la animacion
+	de ataque*/
 	public override void _Ready()
 	{
 		AddToGroup("enemy");
 		base._Ready();
 		sprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+				foreach (Node child in GetChildren())
+		{
+			if (child is EnemyAnimatedAttackComponent component)
+			{
+				attackComponent = component;
+				break;
+			}
+		}
+
+		if (attackComponent == null)
+		{
+			GD.PrintErr("HellSlimeBoss no encontró EnemyAnimatedAttackComponent.");
+		}
 	}
-	//Actualiazmos la animacion
 	public override void _PhysicsProcess(double delta)
 	{
+		if (attackComponent != null && attackComponent.IsAttacking)
+		return;
 		UpdateAnimation();
 	}
-	//Ejecutamos las animaciones en base a la velocidad dentro de los vectores
 	private void UpdateAnimation()
 	{
 		if (Velocity.Y > 0.2f)
 		{
-			PlayAnim("walk_DOWN");
+			PlayAnim("walk");
 		}
 		else if (Velocity.Y < -0.2f)
 		{
-			PlayAnim("walk_UP");
+			PlayAnim("walk");
 		}
 		else if (Velocity.X > 0.2f)
 		{
 			sprite.FlipH = true;
-			PlayAnim("walk_LEFT");
+			PlayAnim("walk");
 		}
 		else if (Velocity.X < -0.2f)
 		{
 			sprite.FlipH = false;
-			PlayAnim("walk_LEFT");
+			PlayAnim("walk");
+		}
+		else
+		{
+			PlayAnim("walk");
 		}
 	}
-	//Nos aseguramos de ejecutarlo solo si la animacion solicita sea diferente a la ejecutada
-	//actualmente
 	private void PlayAnim(string anim)
 	{
 		if (sprite.Animation != anim)

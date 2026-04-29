@@ -71,8 +71,8 @@ radius = 14.035668
 collision_layer = 128
 collision_mask = 144
 script = ExtResource("1_uhx0m")
-speed = 100.0
-maxHealth = 25.0
+speed = 70.0
+maxHealth = 10.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2097719430]
 sprite_frames = SubResource("SpriteFrames_7ji7s")

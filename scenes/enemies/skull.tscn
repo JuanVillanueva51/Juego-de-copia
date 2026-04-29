@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://7tei6tq67kxf"]
+
+[ext_resource type="Script" uid="uid://ddb3lmgpqnqks" path="res://Skull.cs" id="1_qm0eg"]
+[ext_resource type="Texture2D" uid="uid://dnj67846ffrog" path="res://assets/sprites/Enemigos/skullanim.png" id="2_n4nal"]
+[ext_resource type="Script" uid="uid://cqfdr5rpbau0a" path="res://FollowPlayerComponent.cs" id="3_x8r05"]
+[ext_resource type="Script" uid="uid://spn6pgpk1k1b" path="res://ContactDamageComponent.cs" id="4_gcopr"]
+[ext_resource type="Script" uid="uid://cf7y262af44ld" path="res://KnockBackComponent.cs" id="5_w7udi"]
+[ext_resource type="Script" uid="uid://b63en525ptfsg" path="res://HealthComponent.cs" id="10_sdhqo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nmr5"]
+atlas = ExtResource("2_n4nal")
+region = Rect2(0, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldq3q"]
+atlas = ExtResource("2_n4nal")
+region = Rect2(33, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vp6il"]
+atlas = ExtResource("2_n4nal")
+region = Rect2(66, 0, 33, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m4dro"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nmr5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ldq3q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vp6il")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b5flu"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ibh8l"]
+radius = 5.0
+
+[node name="Skull" type="CharacterBody2D" unique_id=1856670525]
+collision_layer = 128
+collision_mask = 128
+script = ExtResource("1_qm0eg")
+speed = 90.0
+maxHealth = 5.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1227075939]
+scale = Vector2(0.20075756, 0.24218751)
+sprite_frames = SubResource("SpriteFrames_m4dro")
+animation = &"walk"
+autoplay = "walk"
+frame_progress = 0.7413102
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=860819890]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_b5flu")
+
+[node name="FollowPlayerComponent" type="Node" parent="." unique_id=773642926]
+script = ExtResource("3_x8r05")
+
+[node name="ContactDamageArea" type="Area2D" parent="." unique_id=629501546]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("4_gcopr")
+contactDamage = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactDamageArea" unique_id=20411216]
+shape = SubResource("CircleShape2D_ibh8l")
+
+[node name="KnockBackComponent" type="Node" parent="." unique_id=619077794]
+script = ExtResource("5_w7udi")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=641873061]
+script = ExtResource("10_sdhqo")
+maxHealth = 1

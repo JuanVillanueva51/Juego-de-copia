@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SpawnData" format=3 uid="uid://dl5mp638g1nij"]
+
+[ext_resource type="PackedScene" uid="uid://7tei6tq67kxf" path="res://scenes/enemies/skull.tscn" id="1_l44j8"]
+[ext_resource type="Script" uid="uid://50flnbowpjrn" path="res://SpawnData.cs" id="1_sbmah"]
+
+[resource]
+script = ExtResource("1_sbmah")
+enemyScene = ExtResource("1_l44j8")
+spawnWave = 400
+metadata/_custom_type_script = "uid://50flnbowpjrn"

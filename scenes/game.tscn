@@ -1,14 +1,21 @@
 [gd_scene format=4 uid="uid://dsmhe8w05kjkq"]
 
 [ext_resource type="PackedScene" uid="uid://btsnt55rdtsm3" path="res://scenes/player.tscn" id="1_o8ni1"]
-[ext_resource type="Resource" uid="uid://d2t6indotcw2m" path="res://assets/Data/bee_data.tres" id="52_o8ni1"]
+[ext_resource type="Resource" uid="uid://drcj31b4ge0vp" path="res://assets/Data/necromancer_data.tres" id="49_3hbvx"]
+[ext_resource type="Resource" uid="uid://d2t6indotcw2m" path="res://assets/Data/bee_data.tres" id="49_7ixpq"]
+[ext_resource type="Resource" uid="uid://cow5xfdk2io78" path="res://assets/Data/hellSlime_boss.tres" id="50_yd4ix"]
+[ext_resource type="Resource" uid="uid://c832cykeqrdyq" path="res://assets/Data/slime_data.tres" id="52_66xif"]
 [ext_resource type="Script" uid="uid://cq7880g86jp2e" path="res://WaveManager.cs" id="52_pf7vy"]
-[ext_resource type="Resource" uid="uid://c832cykeqrdyq" path="res://assets/Data/slime_data.tres" id="53_3hbvx"]
 [ext_resource type="Script" uid="uid://5mojm637k7sm" path="res://ShopUI.cs" id="54_bk1p3"]
+[ext_resource type="Resource" uid="uid://cxhncl6mumsrb" path="res://assets/Data/bazooka_data.tres" id="55_ms3bu"]
 [ext_resource type="Script" uid="uid://dbo7klliu07uj" path="res://WeaponData.cs" id="55_n8ral"]
+[ext_resource type="Script" uid="uid://b1vblefo53ikc" path="res://scenes/EnemiesAliveLabel.cs" id="55_q8j3a"]
+[ext_resource type="Resource" uid="uid://cwc4e2g4daty0" path="res://assets/Data/sword_data.tres" id="56_7ixpq"]
 [ext_resource type="Resource" uid="uid://c5wgk7e16ot0h" path="res://assets/Data/rifle_data.tres" id="56_yd4ix"]
 [ext_resource type="Resource" uid="uid://v5jhmey3kjaj" path="res://assets/Data/shotgun_data.tres" id="57_66xif"]
 [ext_resource type="Resource" uid="uid://qxmrlk4w2qc6" path="res://assets/Data/sniper_data.tres" id="58_bnuda"]
+[ext_resource type="PackedScene" path="res://LevelUpUI.tscn" id="61_bnuda"]
+[ext_resource type="PackedScene" path="res://upgrade_tower.tscn" id="62_0rmfi"]
 [ext_resource type="AudioStream" uid="uid://b4l8gpnkrlo36" path="res://assets/music/time_for_adventure.mp3" id="70_7nv0b"]
 [ext_resource type="Texture2D" uid="uid://du2kdoxgrtr0y" path="res://assets/sprites/Terreno/2 Objects/4 Stone/1.png" id="71_okmmv"]
 [ext_resource type="Texture2D" uid="uid://bwd445a5wg7tx" path="res://assets/sprites/Terreno/2 Objects/4 Stone/2.png" id="72_ja1h7"]
@@ -6491,8 +6498,8 @@ sources/21 = SubResource("TileSetAtlasSource_qkuf6")
 [node name="player" parent="." unique_id=1688695486 instance=ExtResource("1_o8ni1")]
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=2109430697]
-position = Vector2(-39, -18)
-zoom = Vector2(4, 4)
+position = Vector2(1, 10)
+zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
 
@@ -6551,7 +6558,9 @@ libraries/ = SubResource("AnimationLibrary_kpl5h")
 
 [node name="WaveManager" type="Node" parent="." unique_id=1809821429]
 script = ExtResource("52_pf7vy")
-enemies = Array[Object]([ExtResource("52_o8ni1"), ExtResource("53_3hbvx")])
+enemies = Array[Object]([ExtResource("49_7ixpq"), ExtResource("50_yd4ix"), ExtResource("49_3hbvx"), ExtResource("52_66xif")])
+baseEnemigos = 120
+increment = 45
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=250487610]
 
@@ -6567,12 +6576,14 @@ OpenShopLabel = NodePath("ShopKeyLabel")
 ShopPanel = NodePath("ShopPanel")
 WeaponListContainer = NodePath("ShopPanel/WeaponContainer")
 CloseButton = NodePath("ShopPanel/CloseButton")
-weapons = Array[ExtResource("55_n8ral")]([ExtResource("56_yd4ix"), ExtResource("57_66xif"), ExtResource("58_bnuda")])
+weapons = Array[ExtResource("55_n8ral")]([ExtResource("56_yd4ix"), ExtResource("57_66xif"), ExtResource("58_bnuda"), ExtResource("55_ms3bu"), ExtResource("56_7ixpq")])
 
 [node name="RestLabel" type="Label" parent="CanvasLayer/ShopUI" unique_id=1950490375]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = -20.0
+offset_top = -13.0
+offset_right = 23.0
+offset_bottom = 11.0
 horizontal_alignment = 1
 vertical_alignment = 2
 autowrap_mode = 2
@@ -6580,8 +6591,10 @@ clip_text = true
 
 [node name="ShopKeyLabel" type="Label" parent="CanvasLayer/ShopUI" unique_id=1968424786]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 11.0
+offset_top = 26.0
+offset_right = 51.0
+offset_bottom = 49.0
 
 [node name="ShopPanel" type="Panel" parent="CanvasLayer/ShopUI" unique_id=1327396844]
 visible = false
@@ -6606,4 +6619,15 @@ layout_mode = 0
 offset_right = 8.0
 offset_bottom = 8.0
 
+[node name="EnemiesAliveLabel" type="Label" parent="CanvasLayer" unique_id=384926379]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("55_q8j3a")
+
+[node name="LevelUpUi" parent="." unique_id=216558338 instance=ExtResource("61_bnuda")]
+
+[node name="UpgradeTower" parent="." unique_id=1758912205 instance=ExtResource("62_0rmfi")]
+position = Vector2(210, -115)
+
 [editable path="player"]
+[editable path="UpgradeTower"]

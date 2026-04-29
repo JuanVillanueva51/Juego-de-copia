@@ -7,6 +7,6 @@
 script = ExtResource("1_o3eo1")
 enemyScene = ExtResource("1_d5gkm")
 spawnWave = 2
-peso = 5
-Difficulty = 2
+peso = 40
+Difficulty = 5
 metadata/_custom_type_script = "uid://50flnbowpjrn"

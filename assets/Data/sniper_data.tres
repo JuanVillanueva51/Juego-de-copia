@@ -16,4 +16,5 @@ projectileScale = 1.2
 lifeTime = 4.0
 pierce = true
 pierceCount = 10
+price = 120
 metadata/_custom_type_script = "uid://dbo7klliu07uj"

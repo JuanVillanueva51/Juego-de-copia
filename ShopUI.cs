@@ -23,9 +23,7 @@ public partial class ShopUI : Control
 	[Export] public Button CloseButton;
 	//Obtenemos la data de todas las armas
 	[Export] public Godot.Collections.Array<WeaponData> weapons = new();
-
 	private bool shopOpen = false;
-
 	/*
 	Establecemos todo como no visible al inicio y abrimos la tienda*/
 	public override void _Ready()
@@ -33,15 +31,12 @@ public partial class ShopUI : Control
 		ShopPanel.Visible = false;
 		OpenShopLabel.Visible = false;
 		RestTimerLabel.Visible = false;
-
 		if (CloseButton != null)
 		{
 			CloseButton.Pressed += CloseShop;
 		}
-
 		BuildShop();
 	}
-
 	public override void _Process(double delta)
 	{
 		if (waveManager == null)
@@ -150,13 +145,13 @@ public partial class ShopUI : Control
 
 		if (playerShooter == null)
 		{
-			GD.PrintErr("No se asignó PlayerShooterComponent en ShopUI.");
+			GD.PrintErr("No playershooter");
 			return;
 		}
 
 		if (stats == null)
 		{
-			GD.PrintErr("No se asignó StatsForPlayer en ShopUI.");
+			GD.PrintErr("No stats");
 			return;
 		}
 

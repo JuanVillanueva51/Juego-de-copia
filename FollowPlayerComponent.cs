@@ -19,7 +19,6 @@ public partial class FollowPlayerComponent : Node
 	public override void _PhysicsProcess(double delta)
 	{
 		if(enemy == null || enemy.Player == null) return;
-		
 		Vector2 direction = enemy.GlobalPosition.DirectionTo(enemy.Player.GlobalPosition); 
 		enemy.Velocity = direction * enemy.speed;
 		enemy.MoveAndSlide();

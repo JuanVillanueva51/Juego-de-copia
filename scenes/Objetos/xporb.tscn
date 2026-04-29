@@ -19,18 +19,19 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_c5gag"]
-radius = 2.0
+radius = 4.0
 
 [node name="XPORB" type="Area2D" unique_id=153790867]
-collision_layer = 255
-collision_mask = 255
+collision_layer = 8
+collision_mask = 8
 script = ExtResource("1_8axd7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1474178585]
-position = Vector2(-0.12500006, 0.24999991)
-scale = Vector2(0.008300781, 0.0087890625)
+position = Vector2(2.8749998, -1.7500004)
+scale = Vector2(0.020019531, 0.016601563)
 sprite_frames = SubResource("SpriteFrames_sndxm")
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1285643054]
+position = Vector2(3, -2)
 shape = SubResource("CircleShape2D_c5gag")

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpawnData" format=3 uid="uid://drcj31b4ge0vp"]
+
+[ext_resource type="PackedScene" uid="uid://bbrbmgtkbc1ih" path="res://scenes/enemies/necromancer.tscn" id="1_wi5cy"]
+[ext_resource type="Script" uid="uid://50flnbowpjrn" path="res://SpawnData.cs" id="1_y6wow"]
+
+[resource]
+script = ExtResource("1_y6wow")
+enemyScene = ExtResource("1_wi5cy")
+spawnWave = 3
+peso = 20
+Difficulty = 20
+metadata/_custom_type_script = "uid://50flnbowpjrn"

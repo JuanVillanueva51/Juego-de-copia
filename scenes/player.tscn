@@ -8,8 +8,9 @@
 [ext_resource type="Script" uid="uid://2rmtbepiqo0y" path="res://AimComponent.cs" id="5_y4r1p"]
 [ext_resource type="Texture2D" uid="uid://clj60vod63mfi" path="res://assets/sprites/Diseño_sin_título-removebg-preview.png" id="6_d2wvv"]
 [ext_resource type="Script" uid="uid://d2stby1ip2xmn" path="res://UpgradeSystem.cs" id="7_3v2ag"]
-[ext_resource type="Script" uid="uid://buyny3ta7e33d" path="res://LevelUpUI.cs" id="8_jej6c"]
 [ext_resource type="Script" uid="uid://b1rw2womjx2ux" path="res://StatsForPlayer.cs" id="9_f1ej7"]
+[ext_resource type="Script" uid="uid://b4sq5fu37st5f" path="res://PlayerUpgradeStats.cs" id="11_3v2ag"]
+[ext_resource type="Script" uid="uid://bl27wvwod5rsm" path="res://scenes/PickUpRadiusComponent.cs" id="11_d2wvv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
 atlas = ExtResource("2_g2els")
@@ -76,11 +77,14 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d2wvv"]
-size = Vector2(7, 17)
+size = Vector2(18.5, 25.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3v2ag"]
+radius = 70.0928
 
 [node name="player" type="CharacterBody2D" unique_id=1688695486]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 10
+collision_mask = 10
 script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1975637748]
@@ -94,11 +98,12 @@ autoplay = "idleDOWN"
 frame_progress = 0.56330514
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=998602919]
+position = Vector2(3, 7)
 shape = SubResource("RectangleShape2D_d2wvv")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1034327667]
 script = ExtResource("3_qhqgy")
-maxHealth = 100
+maxHealth = 1000
 
 [node name="PlayerShooterComponent" type="Node" parent="." unique_id=2123839523 node_paths=PackedStringArray("Point", "weaponSprite")]
 script = ExtResource("4_ur7pv")
@@ -121,9 +126,17 @@ texture = ExtResource("6_d2wvv")
 process_mode = 3
 script = ExtResource("7_3v2ag")
 
-[node name="LevelUpUI" type="CanvasLayer" parent="." unique_id=348753626]
-process_mode = 3
-script = ExtResource("8_jej6c")
-
 [node name="StatsForPlayerComponent" type="Node" parent="." unique_id=243241846]
 script = ExtResource("9_f1ej7")
+
+[node name="PickUpRadius" type="Area2D" parent="." unique_id=1070480875 groups=["pickup_radius"]]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("11_d2wvv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickUpRadius" unique_id=46422865]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_3v2ag")
+
+[node name="PlayerUpgradeStats" type="Node" parent="." unique_id=1410139421]
+script = ExtResource("11_3v2ag")

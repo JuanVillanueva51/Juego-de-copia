@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SpawnData" format=3 uid="uid://cow5xfdk2io78"]
+
+[ext_resource type="Script" uid="uid://50flnbowpjrn" path="res://SpawnData.cs" id="1_8lskw"]
+[ext_resource type="PackedScene" uid="uid://cxp5vl741tp8j" path="res://scenes/enemies/hell_slime_boss.tscn" id="1_kr2ou"]
+
+[resource]
+script = ExtResource("1_8lskw")
+enemyScene = ExtResource("1_kr2ou")
+spawnWave = 5
+Difficulty = 60
+metadata/_custom_type_script = "uid://50flnbowpjrn"
